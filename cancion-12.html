@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para la robamedias</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Salvaguarda: si JavaScript no carga, el contenido queda visible igual. -->
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <div class="fondo-estrellas" aria-hidden="true"></div>
+
+  <!-- Esta página NO tiene sobre: el sobre solo existe una vez, en index.html.
+       Por eso "carta" no lleva el atributo "hidden" ni empieza oculta:
+       aparece visible de una vez al cargar la página. -->
+  <main id="carta" class="carta carta--visible">
+
+    <p class="sobre__fecha">Octubre</p>
+    No sé en qué momento esta canción empezo a sonar a ti. Ahora todas las canciones de amor solo suenan a ti, supongo que sí soy adicta a vos...
+    <p class="carta__relato">
+      
+    </p>
+
+    <!-- ============================================= -->
+    <!-- REPRODUCTOR DE AUDIO                           -->
+    <!-- ============================================= -->
+    <div class="reproductor" id="reproductor">
+      <audio id="audio" src="avos.mp3" preload="metadata"></audio> <!-- CAMBIA la ruta del archivo -->
+
+      <button id="btn-play" class="reproductor__play" aria-label="Reproducir">
+        <svg class="icono-play" viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="icono-pausa" viewBox="0 0 24 24" width="18" height="18" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+
+      <div class="reproductor__info">
+        <p class="reproductor__cancion">A vos</p> <!-- CAMBIA -->
+        <p class="reproductor__artista">Milo J</p> <!-- CAMBIA -->
+      </div>
+
+      <div class="reproductor__barra">
+        <span class="reproductor__tiempo" id="tiempo-actual">0:00</span>
+        <input type="range" id="progreso" class="reproductor__progreso" value="0" min="0" max="100" aria-label="Progreso de la canción">
+        <span class="reproductor__tiempo" id="tiempo-total">0:00</span>
+      </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- LETRA CON NOTAS AL MARGEN                      -->
+    <!-- Mismo patrón que en index.html: cada verso con -->
+    <!-- nota lleva data-nota="N" y su <aside> hermano.  -->
+    <!-- ============================================= -->
+
+    <section class="letra">
+    <div class="estrofa">
+      <p class="verso">Te di todo lo que tengo<span class="traduccion"></span></p>
+      <p class="verso">Lo volvería a hacer<span class="traduccion"></span></p>
+      <p class="verso">Aún fuera la última vez<span class="traduccion"></span></p>
+      <p class="verso verso--nota" data-nota="1">Háblame de vos, que escucharte es oro<span class="traduccion"></span></p>
+      <aside class="nota" data-nota="1">siempre voy a querer escucharte y conocer todo lo que pase por tu cabeza</aside>
+      <p class="verso">Y si pierdo control, lo es todo<span class="traduccion"></span></p>
+      <p class="verso">No preguntes cómo, pero ahora soy adicto a vos<span class="traduccion"></span></p>
+      <p class="verso">No preguntes cómo, pero ahora soy adicto a vos, vos, yeah<span class="traduccion"></span></p>
+    </div>
+  
+    <div class="estrofa">
+      <p class="verso">Baby, todo lo que tengo<span class="traduccion"></span></p>
+      <p class="verso">Ahora lo puedo perder<span class="traduccion"></span></p>
+      <p class="verso">Porque nada vale sin ti<span class="traduccion"></span></p>
+      <p class="verso">Besos del pecho a la pelvis<span class="traduccion"></span></p>
+      <p class="verso">Que entibian el cuerpo<span class="traduccion"></span></p>
+      <p class="verso">Y eso me hizo adicto a vos, vos<span class="traduccion"></span></p>
+    </div>
+  
+    <div class="estrofa">
+      <p class="verso verso--nota" data-nota="2">No sé si es amor, río mirando el phone<span class="traduccion"></span></p>
+      <aside class="nota" data-nota="2">lo es</aside>
+      <p class="verso">Nena, te envidia el sol<span class="traduccion"></span></p>
+      <p class="verso">Porque brillas como él, planetas a tu alrededor,<span class="traduccion"></span></p>
+      <p class="verso">El viento sopla a tu merced, la sábana se hizo mantel<span class="traduccion"></span></p>
+      <p class="verso">Porque arriba quiero comerte<span class="traduccion"></span></p>
+      <p class="verso">Tus piernas penetran mi mente<span class="traduccion"></span></p>
+      <p class="verso">Y siento ese medio caliente<span class="traduccion"></span></p>
+      <p class="verso">Háblame, que quiero entenderte<span class="traduccion"></span></p>
+      <p class="verso">Estás susurrándome un par de pecado'<span class="traduccion"></span></p>
+      <p class="verso">Hagámoslo lento, que yo soy paciente<span class="traduccion"></span></p>
+      <p class="verso">Creo que sufro parálisi' estando dormido<span class="traduccion"></span></p>
+      <p class="verso">Porque estar con vos es un sueño<span class="traduccion"></span></p>
+      <p class="verso">Ya no me importa extrañar tu calor por las noche'<span class="traduccion"></span></p>
+      <p class="verso">Porque el amor es más fuerte<span class="traduccion"></span></p>
+      <p class="verso verso--nota" data-nota="3">Cuando estés mal, quiero estar<span class="traduccion"></span></p>
+      <aside class="nota" data-nota="3">siempre voya querer estar</aside>
+      <p class="verso">Hay vacíos que no puedo reemplazar<span class="traduccion"></span></p>
+      <p class="verso">Pero sí darle fin a tu soledad<span class="traduccion"></span></p>
+      <p class="verso">Ser vos misma no es una incomodidad<span class="traduccion"></span></p>
+      <p class="verso">Cúrame de todos mis males mentales<span class="traduccion"></span></p>
+      <p class="verso">Gritémosle al tiempo que pare<span class="traduccion"></span></p>
+      <p class="verso">Soltate, enojate, retame<span class="traduccion"></span></p>
+      <p class="verso verso--nota" data-nota="4">Y si un día te hago mal, si debes, soltame<span class="traduccion"></span></p>
+      <aside class="nota" data-nota="4">hasta donde la vida nos permita</aside>
+    </div>
+  
+    <!-- Coro repetido -->
+    <div class="estrofa">
+      <p class="verso">Baby, todo lo que tengo<span class="traduccion"></span></p>
+      <p class="verso">Ahora lo puedo perder<span class="traduccion"></span></p>
+      <p class="verso">Porque nada vale sin ti<span class="traduccion"></span></p>
+      <p class="verso">Besos del pecho a la pelvis<span class="traduccion"></span></p>
+      <p class="verso">Que entibian el cuerpo<span class="traduccion"></span></p>
+      <p class="verso">Y eso me hizo adicto a vos, vos<span class="traduccion"></span></p>
+    </div>
+  
+    <!-- Coro final y outro -->
+    <div class="estrofa">
+      <p class="verso">Háblame de vos, que escucharte es oro<span class="traduccion"></span></p>
+      <p class="verso">Y si pierdo control, lo es todo<span class="traduccion"></span></p>
+      <p class="verso verso--nota" data-nota="5">No preguntes cómo, pero ahora soy adicto a vos<span class="traduccion"></span></p>
+      <aside class="nota" data-nota="5">no peguntes como porque no se la respuesta</aside>
+    </div>
+  </section>
+
+
+    
+
+    <!-- Navegación: esta página SÍ tiene "anterior" (vuelve a la portada / canción 1)
+         y "siguiente" (a la canción 3). CAMBIA los href según tus archivos. -->
+    <nav class="navegacion">
+      <a href="cancion-11.html" class="navegacion__anterior">← Anterior</a>
+      <a href="cancion-13.html" class="navegacion__siguiente">Siguiente →</a>
+    </nav>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
